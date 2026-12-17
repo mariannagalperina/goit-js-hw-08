@@ -64,22 +64,22 @@ const images = [
   },
 ];
 
-images
-  .map(
-    (image) => `
-  <li class="gallery-item">
-    <a class="gallery-link" href="${image.original}">
-      <img
-        class="gallery-image"
-        src="${image.preview}"
-        data-source="${image.original}"
-        alt="${image.description}"
-      />
-    </a>
-  </li>
-`,
-  )
-  .join("");
+// images
+//   .map(
+//     (image) => `
+//   <li class="gallery-item">
+//     <a class="gallery-link" href="${image.original}">
+//       <img
+//         class="gallery-image"
+//         src="${image.preview}"
+//         data-source="${image.original}"
+//         alt="${image.description}"
+//       />
+//     </a>
+//   </li>
+// `,
+//   )
+//   .join("");
 
 // array.map((item) => `HTML`).join("");
 
@@ -125,11 +125,14 @@ const markup = images
 gallery.innerHTML = markup;
 
 gallery.addEventListener("click", (event) => {
-  event.preventDefault();
   if (!event.target.classList.contains("gallery-image")) {
     return;
   }
-  const imageSource = event.target.dataset.source;
+
+  event.preventDefault();
+
+  const imageSource = event.target.getAttribute("data-source");
+  //   const imageSource = event.target.dataset.source;
   //   console.log(imageSource);
 
   function onEscPress(event) {
